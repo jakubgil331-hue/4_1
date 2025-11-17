@@ -8,11 +8,20 @@ Kod bazowy programu Commit4_0:
 */
 
 import java.io.IOException;
+import java.util.Scanner;
 
 class Main {
   public static void main(String[] args) {
     try {
       Service s = new Service();
+      Scanner scanner = new Scanner(System.in);
+      System.out.println("Podaj imię studenta: ");
+      String name = scanner.nextLine();
+      System.out.println("Podaj wiek studenta: ");
+      String ageStr = scanner.nextLine();
+      int age = Integer.parseInt(ageStr);
+      s.addStudent(new Student(name, age));
+      System.out.println("Dodano studenta: ");
       s.addStudent(new Student("Krzysztof", 20));
       s.addStudent(new Student("Janusz", 40));
 
